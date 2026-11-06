@@ -129,6 +129,7 @@ if [ "$_PROFILE" = "cockroachlabs" ]; then
     alias claude="roachdev claude $opts --"
     alias safeclaude="roachdev claude $opts --safe --"
   fi
+  alias drtest="dev test pkg/backup --ignore-cache"
 fi
 
 # Because I have stupidly deleted ~ twice now, this is here to protect me from
