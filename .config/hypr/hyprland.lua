@@ -12,6 +12,14 @@ hl.monitor({
     scale = "1",
 })
 
+hl.device({
+    name = "apple-inc.-magic-trackpad",
+    sensitivity = 0.4,
+    natural_scroll = true,
+    scroll_factor = 0.5,
+    clickfinger_behavior = true,
+})
+
 local terminal = "wezterm"
 local menu = "anyrun"
 local browser = "zen-browser"
