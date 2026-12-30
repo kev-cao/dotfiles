@@ -1,7 +1,3 @@
-if [ -f "$HOME/.zshenv_local" ]; then
-  source "$HOME/.zshenv_local"
-fi
-
 export _PROFILE="${_PROFILE:-personal}"
 
 export EDITOR=nvim
@@ -33,8 +29,10 @@ if [ $MAC_OS -eq 1 ]; then
   export PATH="/opt/homebrew/opt/coreutils/bin":$PATH
   export PATH="$PATH:/Library/Frameworks/Python.framework/Versions/3.11/bin"
   export OBSIDIAN_VAULT_PATH=$HOME/Documents/obsidian
+  export DOTFILES_REPO=$HOME/Documents/dotfiles
 else
   export OBSIDIAN_VAULT_PATH=$HOME/documents/obsidian
+  export DOTFILES_REPO=$HOME/projects/dotfiles
 fi
 
 if [ "$_PROFILE" = "cockroachlabs" ]; then
@@ -66,6 +64,9 @@ if [ "$_PROFILE" = "cockroachlabs" ]; then
   fi
 fi
 
+if [ -f "$HOME/.zshenv_local" ]; then
+  source "$HOME/.zshenv_local"
+fi
 
 if [ -f $HOME/.cargo/env ]; then
   . "$HOME/.cargo/env"

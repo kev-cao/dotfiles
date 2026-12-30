@@ -9,7 +9,11 @@ fi
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="robbyrussel-updated"
 if [[ -z "$ZSH_CUSTOM" ]]; then
+  if [[ -z $DOTFILES_REPO ]]; then
     ZSH_CUSTOM="$ZSH/custom"
+  else
+    ZSH_CUSTOM="$DOTFILES_REPO/.oh-my-zsh/custom"
+  fi
 fi
 
 plugins=(
