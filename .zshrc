@@ -78,7 +78,9 @@ bindkey '^Q' push-line
 
 bindkey '^ ' autosuggest-accept
 autoload -U +X bashcompinit && bashcompinit
-complete -o nospace -C /opt/homebrew/bin/terraform terraform
+if [[ -x /opt/homebrew/bin/terraform ]]; then
+  complete -o nospace -C /opt/homebrew/bin/terraform terraform
+fi
 
 # Change cursor shape depending on vi mode.
 zle-keymap-select () {
@@ -112,7 +114,10 @@ if [ -f '/Users/kevin/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/kev
 ##################################
 ########### aliases ##############
 ##################################
-alias sed="gsed"
+# GNU sed on macOS; Linux sed is already GNU.
+if (( $+commands[gsed] )); then
+  alias sed="gsed"
+fi
 alias vim="nvim"
 alias vi="nvim"
 alias nvimedit="nvim ~/.config/nvim"
@@ -153,18 +158,19 @@ if [ "$_PROFILE" = "cockroachlabs" ]; then
   fi
 fi
 
-if type fzf > /dev/null; then
-  if [ $MAC_OS -eq 1 ]; then
-    source /opt/homebrew/opt/fzf/shell/key-bindings.zsh
-    source /opt/homebrew/opt/fzf/shell/completion.zsh
+if (( $+commands[fzf] )); then
+  # fzf >= 0.48 can print its own shell integration; older versions ship files.
+  if fzf --zsh &>/dev/null; then
+    source <(fzf --zsh)
   else
-    if [[ -f /usr/share/doc/fzf/ ]]; then
-      source /usr/share/doc/fzf/examples/key-bindings.zsh
-      source /usr/share/doc/fzf/examples/completion.zsh
-    elif [[ -f /usr/share/fzf ]]; then
-      source /usr/share/fzf/key-bindings.zsh
-      source /usr/share/fzf/completion.zsh
-    fi
+    for _fzf_dir in /opt/homebrew/opt/fzf/shell /usr/share/doc/fzf/examples /usr/share/fzf; do
+      if [[ -f $_fzf_dir/key-bindings.zsh ]]; then
+        source $_fzf_dir/key-bindings.zsh
+        [[ -f $_fzf_dir/completion.zsh ]] && source $_fzf_dir/completion.zsh
+        break
+      fi
+    done
+    unset _fzf_dir
   fi
 fi
 
